@@ -1,0 +1,2581 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "schema_version": "incident-atlas-route/1",
+    "assignment_id": "atlas-d5b5da1f",
+    "coordinate_reference_system": "urn:ogc:def:crs:OGC::CRS84",
+    "coordinate_order": "longitude, latitude (decimal degrees)",
+    "raster": {
+      "filename": "incident_atlas.bmp",
+      "width_pixels": 300,
+      "height_pixels": 220,
+      "row_origin": "top",
+      "column_origin": "left",
+      "indices_are_zero_based": true,
+      "index_refers_to": "pixel centre"
+    },
+    "affine": {
+      "A": 0.000092,
+      "D": -0.000014,
+      "B": 0.000008,
+      "E": -0.000078,
+      "C": 78.955656,
+      "F": 27.852279,
+      "formula": "X=A*column+B*row+C; Y=D*column+E*row+F",
+      "world_file_line_order": [
+        "A",
+        "D",
+        "B",
+        "E",
+        "C",
+        "F"
+      ]
+    },
+    "icon_encoding": {
+      "icon_size_pixels": 9,
+      "centre": "The unique centre is the middle of a solid 5x5 effect-colour core.",
+      "effect_core": "Chebyshev distance 0..2 from the centre uses an effect RGB exactly.",
+      "white_gap": "Chebyshev distance 3 is RGB [255,255,255].",
+      "window_frame": "Chebyshev distance 4 uses a window RGB exactly.",
+      "effect_legend": [
+        {
+          "code": "CLOSED",
+          "rgb": [
+            211,
+            47,
+            47
+          ],
+          "delay_seconds": null,
+          "rule": "The edge cannot be entered while its incident window is active; wait until the window end."
+        },
+        {
+          "code": "DELAY_17",
+          "rgb": [
+            245,
+            158,
+            11
+          ],
+          "delay_seconds": 17,
+          "rule": "Entering during the active window adds 17 seconds; waiting until the window end is allowed."
+        },
+        {
+          "code": "DELAY_29",
+          "rgb": [
+            37,
+            99,
+            235
+          ],
+          "delay_seconds": 29,
+          "rule": "Entering during the active window adds 29 seconds; waiting until the window end is allowed."
+        }
+      ],
+      "window_legend": [
+        {
+          "window_id": "W1",
+          "start_seconds": 37,
+          "end_seconds": 273,
+          "rgb": [
+            147,
+            51,
+            234
+          ]
+        },
+        {
+          "window_id": "W2",
+          "start_seconds": 67,
+          "end_seconds": 159,
+          "rgb": [
+            22,
+            163,
+            74
+          ]
+        },
+        {
+          "window_id": "W3",
+          "start_seconds": 155,
+          "end_seconds": 239,
+          "rgb": [
+            8,
+            145,
+            178
+          ]
+        }
+      ]
+    },
+    "incident_count": 7,
+    "edge_matching_rule": "Transform each icon centre to world coordinates and match it to LineString vertex properties.atlas_anchor_vertex. The match is exact apart from decimal serialization.",
+    "routing": {
+      "start_node_id": "N00",
+      "destination_node_id": "N44",
+      "mandatory_checkpoint_node_id": "N22",
+      "departure_seconds": 43,
+      "time_units": "integer seconds on one shared clock",
+      "incident_window_semantics": "Half-open [start_seconds,end_seconds): active at start, inactive at end.",
+      "incident_entry_semantics": "Effects depend on edge-entry time. For CLOSED, wait to end. For a delay, choose the earlier of entering now with the delay or waiting to end and entering without it. Waiting at nodes is allowed.",
+      "arrival_semantics": "arrival_seconds is the absolute shared-clock time at the destination.",
+      "checkpoint_semantics": "The ordered route must visit the mandatory checkpoint at least once.",
+      "turn_restrictions": [
+        {
+          "restriction_id": "TR1",
+          "in_edge_id": "V12S",
+          "via_node_id": "N22",
+          "out_edge_id": "H22E"
+        }
+      ]
+    },
+    "submission": {
+      "exact_top_level_keys": [
+        "incidents",
+        "route_edge_ids",
+        "arrival_seconds"
+      ],
+      "incident_object_keys": [
+        "edge_id",
+        "effect",
+        "window_id"
+      ],
+      "incident_order_matters": false,
+      "route_order_matters": true
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.958224,
+          27.850199
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.963928,
+          27.849331
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.969632,
+          27.848463
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N02"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.975336,
+          27.847595
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N03"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.98104,
+          27.846727
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N04"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.958576,
+          27.846767
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.96428,
+          27.845899
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.969984,
+          27.845031
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.975688,
+          27.844163
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N13"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.981392,
+          27.843295
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.958928,
+          27.843335
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.964632,
+          27.842467
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N21"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.970336,
+          27.841599
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.97604,
+          27.840731
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N23"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.981744,
+          27.839863
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N24"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.95928,
+          27.839903
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N30"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.964984,
+          27.839035
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N31"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.970688,
+          27.838167
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N32"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.976392,
+          27.837299
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N33"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.982096,
+          27.836431
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N34"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.959632,
+          27.836471
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N40"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.965336,
+          27.835603
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N41"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.97104,
+          27.834735
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N42"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.976744,
+          27.833867
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N43"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.982448,
+          27.832999
+        ]
+      },
+      "properties": {
+        "feature_type": "node",
+        "node_id": "N44"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.958224,
+            27.850199
+          ],
+          [
+            78.961036,
+            27.850155
+          ],
+          [
+            78.963928,
+            27.849331
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H00E",
+        "physical_road_id": "H00",
+        "from_node_id": "N00",
+        "to_node_id": "N01",
+        "base_seconds": 11,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.963928,
+            27.849331
+          ],
+          [
+            78.961116,
+            27.849375
+          ],
+          [
+            78.958224,
+            27.850199
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H00W",
+        "physical_road_id": "H00",
+        "from_node_id": "N01",
+        "to_node_id": "N00",
+        "base_seconds": 84,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.963928,
+            27.849331
+          ],
+          [
+            78.96674,
+            27.849287
+          ],
+          [
+            78.969632,
+            27.848463
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H01E",
+        "physical_road_id": "H01",
+        "from_node_id": "N01",
+        "to_node_id": "N02",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.969632,
+            27.848463
+          ],
+          [
+            78.96682,
+            27.848507
+          ],
+          [
+            78.963928,
+            27.849331
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H01W",
+        "physical_road_id": "H01",
+        "from_node_id": "N02",
+        "to_node_id": "N01",
+        "base_seconds": 81,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.969632,
+            27.848463
+          ],
+          [
+            78.972444,
+            27.848419
+          ],
+          [
+            78.975336,
+            27.847595
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H02E",
+        "physical_road_id": "H02",
+        "from_node_id": "N02",
+        "to_node_id": "N03",
+        "base_seconds": 72,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.975336,
+            27.847595
+          ],
+          [
+            78.972524,
+            27.847639
+          ],
+          [
+            78.969632,
+            27.848463
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H02W",
+        "physical_road_id": "H02",
+        "from_node_id": "N03",
+        "to_node_id": "N02",
+        "base_seconds": 78,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.975336,
+            27.847595
+          ],
+          [
+            78.978148,
+            27.847551
+          ],
+          [
+            78.98104,
+            27.846727
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H03E",
+        "physical_road_id": "H03",
+        "from_node_id": "N03",
+        "to_node_id": "N04",
+        "base_seconds": 75,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.98104,
+            27.846727
+          ],
+          [
+            78.978228,
+            27.846771
+          ],
+          [
+            78.975336,
+            27.847595
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H03W",
+        "physical_road_id": "H03",
+        "from_node_id": "N04",
+        "to_node_id": "N03",
+        "base_seconds": 85,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.958576,
+            27.846767
+          ],
+          [
+            78.961388,
+            27.846723
+          ],
+          [
+            78.96428,
+            27.845899
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H10E",
+        "physical_road_id": "H10",
+        "from_node_id": "N10",
+        "to_node_id": "N11",
+        "base_seconds": 69,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.96428,
+            27.845899
+          ],
+          [
+            78.961468,
+            27.845943
+          ],
+          [
+            78.958576,
+            27.846767
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H10W",
+        "physical_road_id": "H10",
+        "from_node_id": "N11",
+        "to_node_id": "N10",
+        "base_seconds": 78,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.96428,
+            27.845899
+          ],
+          [
+            78.967092,
+            27.845855
+          ],
+          [
+            78.969984,
+            27.845031
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H11E",
+        "physical_road_id": "H11",
+        "from_node_id": "N11",
+        "to_node_id": "N12",
+        "base_seconds": 85,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.969984,
+            27.845031
+          ],
+          [
+            78.972796,
+            27.844987
+          ],
+          [
+            78.975688,
+            27.844163
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H12E",
+        "physical_road_id": "H12",
+        "from_node_id": "N12",
+        "to_node_id": "N13",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.975688,
+            27.844163
+          ],
+          [
+            78.972876,
+            27.844207
+          ],
+          [
+            78.969984,
+            27.845031
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H12W",
+        "physical_road_id": "H12",
+        "from_node_id": "N13",
+        "to_node_id": "N12",
+        "base_seconds": 85,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.975688,
+            27.844163
+          ],
+          [
+            78.9785,
+            27.844119
+          ],
+          [
+            78.981392,
+            27.843295
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H13E",
+        "physical_road_id": "H13",
+        "from_node_id": "N13",
+        "to_node_id": "N14",
+        "base_seconds": 81,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.981392,
+            27.843295
+          ],
+          [
+            78.97858,
+            27.843339
+          ],
+          [
+            78.975688,
+            27.844163
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H13W",
+        "physical_road_id": "H13",
+        "from_node_id": "N14",
+        "to_node_id": "N13",
+        "base_seconds": 77,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.958928,
+            27.843335
+          ],
+          [
+            78.96174,
+            27.843291
+          ],
+          [
+            78.964632,
+            27.842467
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H20E",
+        "physical_road_id": "H20",
+        "from_node_id": "N20",
+        "to_node_id": "N21",
+        "base_seconds": 69,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.964632,
+            27.842467
+          ],
+          [
+            78.967444,
+            27.842423
+          ],
+          [
+            78.970336,
+            27.841599
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H21E",
+        "physical_road_id": "H21",
+        "from_node_id": "N21",
+        "to_node_id": "N22",
+        "base_seconds": 73,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.970336,
+            27.841599
+          ],
+          [
+            78.967524,
+            27.841643
+          ],
+          [
+            78.964632,
+            27.842467
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H21W",
+        "physical_road_id": "H21",
+        "from_node_id": "N22",
+        "to_node_id": "N21",
+        "base_seconds": 68,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.970336,
+            27.841599
+          ],
+          [
+            78.973148,
+            27.841555
+          ],
+          [
+            78.97604,
+            27.840731
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H22E",
+        "physical_road_id": "H22",
+        "from_node_id": "N22",
+        "to_node_id": "N23",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.97604,
+            27.840731
+          ],
+          [
+            78.973228,
+            27.840775
+          ],
+          [
+            78.970336,
+            27.841599
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H22W",
+        "physical_road_id": "H22",
+        "from_node_id": "N23",
+        "to_node_id": "N22",
+        "base_seconds": 70,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.97604,
+            27.840731
+          ],
+          [
+            78.978852,
+            27.840687
+          ],
+          [
+            78.981744,
+            27.839863
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H23E",
+        "physical_road_id": "H23",
+        "from_node_id": "N23",
+        "to_node_id": "N24",
+        "base_seconds": 10,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.981744,
+            27.839863
+          ],
+          [
+            78.978932,
+            27.839907
+          ],
+          [
+            78.97604,
+            27.840731
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H23W",
+        "physical_road_id": "H23",
+        "from_node_id": "N24",
+        "to_node_id": "N23",
+        "base_seconds": 80,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.95928,
+            27.839903
+          ],
+          [
+            78.962092,
+            27.839859
+          ],
+          [
+            78.964984,
+            27.839035
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H30E",
+        "physical_road_id": "H30",
+        "from_node_id": "N30",
+        "to_node_id": "N31",
+        "base_seconds": 68,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.964984,
+            27.839035
+          ],
+          [
+            78.962172,
+            27.839079
+          ],
+          [
+            78.95928,
+            27.839903
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H30W",
+        "physical_road_id": "H30",
+        "from_node_id": "N31",
+        "to_node_id": "N30",
+        "base_seconds": 76,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.964984,
+            27.839035
+          ],
+          [
+            78.967796,
+            27.838991
+          ],
+          [
+            78.970688,
+            27.838167
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H31E",
+        "physical_road_id": "H31",
+        "from_node_id": "N31",
+        "to_node_id": "N32",
+        "base_seconds": 79,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.970688,
+            27.838167
+          ],
+          [
+            78.9735,
+            27.838123
+          ],
+          [
+            78.976392,
+            27.837299
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H32E",
+        "physical_road_id": "H32",
+        "from_node_id": "N32",
+        "to_node_id": "N33",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.976392,
+            27.837299
+          ],
+          [
+            78.97358,
+            27.837343
+          ],
+          [
+            78.970688,
+            27.838167
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H32W",
+        "physical_road_id": "H32",
+        "from_node_id": "N33",
+        "to_node_id": "N32",
+        "base_seconds": 75,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.976392,
+            27.837299
+          ],
+          [
+            78.979204,
+            27.837255
+          ],
+          [
+            78.982096,
+            27.836431
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H33E",
+        "physical_road_id": "H33",
+        "from_node_id": "N33",
+        "to_node_id": "N34",
+        "base_seconds": 74,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.982096,
+            27.836431
+          ],
+          [
+            78.979284,
+            27.836475
+          ],
+          [
+            78.976392,
+            27.837299
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H33W",
+        "physical_road_id": "H33",
+        "from_node_id": "N34",
+        "to_node_id": "N33",
+        "base_seconds": 73,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.959632,
+            27.836471
+          ],
+          [
+            78.962444,
+            27.836427
+          ],
+          [
+            78.965336,
+            27.835603
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H40E",
+        "physical_road_id": "H40",
+        "from_node_id": "N40",
+        "to_node_id": "N41",
+        "base_seconds": 80,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.965336,
+            27.835603
+          ],
+          [
+            78.962524,
+            27.835647
+          ],
+          [
+            78.959632,
+            27.836471
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H40W",
+        "physical_road_id": "H40",
+        "from_node_id": "N41",
+        "to_node_id": "N40",
+        "base_seconds": 78,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.965336,
+            27.835603
+          ],
+          [
+            78.968148,
+            27.835559
+          ],
+          [
+            78.97104,
+            27.834735
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H41E",
+        "physical_road_id": "H41",
+        "from_node_id": "N41",
+        "to_node_id": "N42",
+        "base_seconds": 74,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.97104,
+            27.834735
+          ],
+          [
+            78.968228,
+            27.834779
+          ],
+          [
+            78.965336,
+            27.835603
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H41W",
+        "physical_road_id": "H41",
+        "from_node_id": "N42",
+        "to_node_id": "N41",
+        "base_seconds": 73,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.97104,
+            27.834735
+          ],
+          [
+            78.973852,
+            27.834691
+          ],
+          [
+            78.976744,
+            27.833867
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H42E",
+        "physical_road_id": "H42",
+        "from_node_id": "N42",
+        "to_node_id": "N43",
+        "base_seconds": 75,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.976744,
+            27.833867
+          ],
+          [
+            78.973932,
+            27.833911
+          ],
+          [
+            78.97104,
+            27.834735
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H42W",
+        "physical_road_id": "H42",
+        "from_node_id": "N43",
+        "to_node_id": "N42",
+        "base_seconds": 77,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.976744,
+            27.833867
+          ],
+          [
+            78.979556,
+            27.833823
+          ],
+          [
+            78.982448,
+            27.832999
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H43E",
+        "physical_road_id": "H43",
+        "from_node_id": "N43",
+        "to_node_id": "N44",
+        "base_seconds": 83,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.982448,
+            27.832999
+          ],
+          [
+            78.979636,
+            27.833043
+          ],
+          [
+            78.976744,
+            27.833867
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "H43W",
+        "physical_road_id": "H43",
+        "from_node_id": "N44",
+        "to_node_id": "N43",
+        "base_seconds": 84,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.958224,
+            27.850199
+          ],
+          [
+            78.95886,
+            27.848413
+          ],
+          [
+            78.958576,
+            27.846767
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V00S",
+        "physical_road_id": "V00",
+        "from_node_id": "N00",
+        "to_node_id": "N10",
+        "base_seconds": 75,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.958576,
+            27.846767
+          ],
+          [
+            78.95794,
+            27.848553
+          ],
+          [
+            78.958224,
+            27.850199
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V00N",
+        "physical_road_id": "V00",
+        "from_node_id": "N10",
+        "to_node_id": "N00",
+        "base_seconds": 78,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.963928,
+            27.849331
+          ],
+          [
+            78.964564,
+            27.847545
+          ],
+          [
+            78.96428,
+            27.845899
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V01S",
+        "physical_road_id": "V01",
+        "from_node_id": "N01",
+        "to_node_id": "N11",
+        "base_seconds": 81,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.96428,
+            27.845899
+          ],
+          [
+            78.963644,
+            27.847685
+          ],
+          [
+            78.963928,
+            27.849331
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V01N",
+        "physical_road_id": "V01",
+        "from_node_id": "N11",
+        "to_node_id": "N01",
+        "base_seconds": 81,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.969632,
+            27.848463
+          ],
+          [
+            78.970268,
+            27.846677
+          ],
+          [
+            78.969984,
+            27.845031
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V02S",
+        "physical_road_id": "V02",
+        "from_node_id": "N02",
+        "to_node_id": "N12",
+        "base_seconds": 10,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.969984,
+            27.845031
+          ],
+          [
+            78.969348,
+            27.846817
+          ],
+          [
+            78.969632,
+            27.848463
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V02N",
+        "physical_road_id": "V02",
+        "from_node_id": "N12",
+        "to_node_id": "N02",
+        "base_seconds": 78,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.975336,
+            27.847595
+          ],
+          [
+            78.975972,
+            27.845809
+          ],
+          [
+            78.975688,
+            27.844163
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V03S",
+        "physical_road_id": "V03",
+        "from_node_id": "N03",
+        "to_node_id": "N13",
+        "base_seconds": 73,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.975688,
+            27.844163
+          ],
+          [
+            78.975052,
+            27.845949
+          ],
+          [
+            78.975336,
+            27.847595
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V03N",
+        "physical_road_id": "V03",
+        "from_node_id": "N13",
+        "to_node_id": "N03",
+        "base_seconds": 81,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.98104,
+            27.846727
+          ],
+          [
+            78.981676,
+            27.844941
+          ],
+          [
+            78.981392,
+            27.843295
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V04S",
+        "physical_road_id": "V04",
+        "from_node_id": "N04",
+        "to_node_id": "N14",
+        "base_seconds": 83,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.981392,
+            27.843295
+          ],
+          [
+            78.980756,
+            27.845081
+          ],
+          [
+            78.98104,
+            27.846727
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V04N",
+        "physical_road_id": "V04",
+        "from_node_id": "N14",
+        "to_node_id": "N04",
+        "base_seconds": 77,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.958576,
+            27.846767
+          ],
+          [
+            78.959212,
+            27.844981
+          ],
+          [
+            78.958928,
+            27.843335
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V10S",
+        "physical_road_id": "V10",
+        "from_node_id": "N10",
+        "to_node_id": "N20",
+        "base_seconds": 81,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.958928,
+            27.843335
+          ],
+          [
+            78.958292,
+            27.845121
+          ],
+          [
+            78.958576,
+            27.846767
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V10N",
+        "physical_road_id": "V10",
+        "from_node_id": "N20",
+        "to_node_id": "N10",
+        "base_seconds": 83,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.96428,
+            27.845899
+          ],
+          [
+            78.964916,
+            27.844113
+          ],
+          [
+            78.964632,
+            27.842467
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V11S",
+        "physical_road_id": "V11",
+        "from_node_id": "N11",
+        "to_node_id": "N21",
+        "base_seconds": 74,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.964632,
+            27.842467
+          ],
+          [
+            78.963996,
+            27.844253
+          ],
+          [
+            78.96428,
+            27.845899
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V11N",
+        "physical_road_id": "V11",
+        "from_node_id": "N21",
+        "to_node_id": "N11",
+        "base_seconds": 72,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.969984,
+            27.845031
+          ],
+          [
+            78.97062,
+            27.843245
+          ],
+          [
+            78.970336,
+            27.841599
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V12S",
+        "physical_road_id": "V12",
+        "from_node_id": "N12",
+        "to_node_id": "N22",
+        "base_seconds": 11,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.970336,
+            27.841599
+          ],
+          [
+            78.9697,
+            27.843385
+          ],
+          [
+            78.969984,
+            27.845031
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V12N",
+        "physical_road_id": "V12",
+        "from_node_id": "N22",
+        "to_node_id": "N12",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.975688,
+            27.844163
+          ],
+          [
+            78.976324,
+            27.842377
+          ],
+          [
+            78.97604,
+            27.840731
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V13S",
+        "physical_road_id": "V13",
+        "from_node_id": "N13",
+        "to_node_id": "N23",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.97604,
+            27.840731
+          ],
+          [
+            78.975404,
+            27.842517
+          ],
+          [
+            78.975688,
+            27.844163
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V13N",
+        "physical_road_id": "V13",
+        "from_node_id": "N23",
+        "to_node_id": "N13",
+        "base_seconds": 74,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.981392,
+            27.843295
+          ],
+          [
+            78.982028,
+            27.841509
+          ],
+          [
+            78.981744,
+            27.839863
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V14S",
+        "physical_road_id": "V14",
+        "from_node_id": "N14",
+        "to_node_id": "N24",
+        "base_seconds": 83,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.958928,
+            27.843335
+          ],
+          [
+            78.959564,
+            27.841549
+          ],
+          [
+            78.95928,
+            27.839903
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V20S",
+        "physical_road_id": "V20",
+        "from_node_id": "N20",
+        "to_node_id": "N30",
+        "base_seconds": 79,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.95928,
+            27.839903
+          ],
+          [
+            78.958644,
+            27.841689
+          ],
+          [
+            78.958928,
+            27.843335
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V20N",
+        "physical_road_id": "V20",
+        "from_node_id": "N30",
+        "to_node_id": "N20",
+        "base_seconds": 83,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.964632,
+            27.842467
+          ],
+          [
+            78.965268,
+            27.840681
+          ],
+          [
+            78.964984,
+            27.839035
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V21S",
+        "physical_road_id": "V21",
+        "from_node_id": "N21",
+        "to_node_id": "N31",
+        "base_seconds": 78,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.970336,
+            27.841599
+          ],
+          [
+            78.970972,
+            27.839813
+          ],
+          [
+            78.970688,
+            27.838167
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V22S",
+        "physical_road_id": "V22",
+        "from_node_id": "N22",
+        "to_node_id": "N32",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.970688,
+            27.838167
+          ],
+          [
+            78.970052,
+            27.839953
+          ],
+          [
+            78.970336,
+            27.841599
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V22N",
+        "physical_road_id": "V22",
+        "from_node_id": "N32",
+        "to_node_id": "N22",
+        "base_seconds": 82,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.97604,
+            27.840731
+          ],
+          [
+            78.976676,
+            27.838945
+          ],
+          [
+            78.976392,
+            27.837299
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V23S",
+        "physical_road_id": "V23",
+        "from_node_id": "N23",
+        "to_node_id": "N33",
+        "base_seconds": 69,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.976392,
+            27.837299
+          ],
+          [
+            78.975756,
+            27.839085
+          ],
+          [
+            78.97604,
+            27.840731
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V23N",
+        "physical_road_id": "V23",
+        "from_node_id": "N33",
+        "to_node_id": "N23",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.981744,
+            27.839863
+          ],
+          [
+            78.98238,
+            27.838077
+          ],
+          [
+            78.982096,
+            27.836431
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V24S",
+        "physical_road_id": "V24",
+        "from_node_id": "N24",
+        "to_node_id": "N34",
+        "base_seconds": 10,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.982096,
+            27.836431
+          ],
+          [
+            78.98146,
+            27.838217
+          ],
+          [
+            78.981744,
+            27.839863
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V24N",
+        "physical_road_id": "V24",
+        "from_node_id": "N34",
+        "to_node_id": "N24",
+        "base_seconds": 74,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.95928,
+            27.839903
+          ],
+          [
+            78.959916,
+            27.838117
+          ],
+          [
+            78.959632,
+            27.836471
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V30S",
+        "physical_road_id": "V30",
+        "from_node_id": "N30",
+        "to_node_id": "N40",
+        "base_seconds": 69,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.964984,
+            27.839035
+          ],
+          [
+            78.96562,
+            27.837249
+          ],
+          [
+            78.965336,
+            27.835603
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V31S",
+        "physical_road_id": "V31",
+        "from_node_id": "N31",
+        "to_node_id": "N41",
+        "base_seconds": 84,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.965336,
+            27.835603
+          ],
+          [
+            78.9647,
+            27.837389
+          ],
+          [
+            78.964984,
+            27.839035
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V31N",
+        "physical_road_id": "V31",
+        "from_node_id": "N41",
+        "to_node_id": "N31",
+        "base_seconds": 78,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.970688,
+            27.838167
+          ],
+          [
+            78.971324,
+            27.836381
+          ],
+          [
+            78.97104,
+            27.834735
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V32S",
+        "physical_road_id": "V32",
+        "from_node_id": "N32",
+        "to_node_id": "N42",
+        "base_seconds": 78,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.976392,
+            27.837299
+          ],
+          [
+            78.977028,
+            27.835513
+          ],
+          [
+            78.976744,
+            27.833867
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V33S",
+        "physical_road_id": "V33",
+        "from_node_id": "N33",
+        "to_node_id": "N43",
+        "base_seconds": 75,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.976744,
+            27.833867
+          ],
+          [
+            78.976108,
+            27.835653
+          ],
+          [
+            78.976392,
+            27.837299
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V33N",
+        "physical_road_id": "V33",
+        "from_node_id": "N43",
+        "to_node_id": "N33",
+        "base_seconds": 75,
+        "atlas_anchor_vertex": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.982096,
+            27.836431
+          ],
+          [
+            78.982732,
+            27.834645
+          ],
+          [
+            78.982448,
+            27.832999
+          ]
+        ]
+      },
+      "properties": {
+        "feature_type": "edge",
+        "edge_id": "V34S",
+        "physical_road_id": "V34",
+        "from_node_id": "N34",
+        "to_node_id": "N44",
+        "base_seconds": 9,
+        "atlas_anchor_vertex": 1
+      }
+    }
+  ]
+}

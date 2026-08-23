@@ -1,0 +1,1026 @@
+{
+  "schema": "roe-unicode-doppelganger-ledger/v1",
+  "challenge_id": "udl-b2b48d7068",
+  "assignment_version": "roe-2026-05-v1",
+  "canonicalization": {
+    "profile": "roe-unicode-ledger-c14n-v1",
+    "applies_to": [
+      "accounts.raw_handle",
+      "events.transfer_key"
+    ],
+    "ordered_steps": [
+      {
+        "step": 1,
+        "operation": "unicode_normalize",
+        "form": "NFKC",
+        "unicode_version": "15.1.0",
+        "pinning_note": "The artifact uses only normalization mappings stable in Unicode 15.1. For generated cased text, NFKC leaves only ASCII A-Z plus already-lowercase non-ASCII letters before step 2."
+      },
+      {
+        "step": 2,
+        "operation": "lowercase",
+        "algorithm": "Unicode default, locale-independent lowercase from Unicode 15.1.0",
+        "dataset_equivalent": "For every value in this artifact after step 1, replace U+0041..U+005A with U+0061..U+007A; all other cased code points present are already lowercase. Do not case-fold or strip accents."
+      },
+      {
+        "step": 3,
+        "operation": "remove_exact_code_points",
+        "code_points": [
+          {
+            "code_point": "U+00AD",
+            "name": "SOFT HYPHEN"
+          },
+          {
+            "code_point": "U+034F",
+            "name": "COMBINING GRAPHEME JOINER"
+          },
+          {
+            "code_point": "U+061C",
+            "name": "ARABIC LETTER MARK"
+          },
+          {
+            "code_point": "U+200B",
+            "name": "ZERO WIDTH SPACE"
+          },
+          {
+            "code_point": "U+200C",
+            "name": "ZERO WIDTH NON-JOINER"
+          },
+          {
+            "code_point": "U+200D",
+            "name": "ZERO WIDTH JOINER"
+          },
+          {
+            "code_point": "U+2060",
+            "name": "WORD JOINER"
+          },
+          {
+            "code_point": "U+FE0E",
+            "name": "VARIATION SELECTOR-15"
+          },
+          {
+            "code_point": "U+FE0F",
+            "name": "VARIATION SELECTOR-16"
+          },
+          {
+            "code_point": "U+FEFF",
+            "name": "ZERO WIDTH NO-BREAK SPACE"
+          }
+        ],
+        "scope": "Remove only this list, wherever found. Do not trim or remove any other character."
+      },
+      {
+        "step": 4,
+        "operation": "single_pass_confusable_map",
+        "mappings": [
+          {
+            "from": "U+0430",
+            "from_name": "CYRILLIC SMALL LETTER A",
+            "to": "a",
+            "to_code_point": "U+0061"
+          },
+          {
+            "from": "U+0432",
+            "from_name": "CYRILLIC SMALL LETTER VE",
+            "to": "b",
+            "to_code_point": "U+0062"
+          },
+          {
+            "from": "U+0441",
+            "from_name": "CYRILLIC SMALL LETTER ES",
+            "to": "c",
+            "to_code_point": "U+0063"
+          },
+          {
+            "from": "U+0435",
+            "from_name": "CYRILLIC SMALL LETTER IE",
+            "to": "e",
+            "to_code_point": "U+0065"
+          },
+          {
+            "from": "U+043D",
+            "from_name": "CYRILLIC SMALL LETTER EN",
+            "to": "h",
+            "to_code_point": "U+0068"
+          },
+          {
+            "from": "U+0456",
+            "from_name": "CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I",
+            "to": "i",
+            "to_code_point": "U+0069"
+          },
+          {
+            "from": "U+0458",
+            "from_name": "CYRILLIC SMALL LETTER JE",
+            "to": "j",
+            "to_code_point": "U+006A"
+          },
+          {
+            "from": "U+043A",
+            "from_name": "CYRILLIC SMALL LETTER KA",
+            "to": "k",
+            "to_code_point": "U+006B"
+          },
+          {
+            "from": "U+043C",
+            "from_name": "CYRILLIC SMALL LETTER EM",
+            "to": "m",
+            "to_code_point": "U+006D"
+          },
+          {
+            "from": "U+043E",
+            "from_name": "CYRILLIC SMALL LETTER O",
+            "to": "o",
+            "to_code_point": "U+006F"
+          },
+          {
+            "from": "U+0440",
+            "from_name": "CYRILLIC SMALL LETTER ER",
+            "to": "p",
+            "to_code_point": "U+0070"
+          },
+          {
+            "from": "U+0455",
+            "from_name": "CYRILLIC SMALL LETTER DZE",
+            "to": "s",
+            "to_code_point": "U+0073"
+          },
+          {
+            "from": "U+0442",
+            "from_name": "CYRILLIC SMALL LETTER TE",
+            "to": "t",
+            "to_code_point": "U+0074"
+          },
+          {
+            "from": "U+0445",
+            "from_name": "CYRILLIC SMALL LETTER HA",
+            "to": "x",
+            "to_code_point": "U+0078"
+          },
+          {
+            "from": "U+0443",
+            "from_name": "CYRILLIC SMALL LETTER U",
+            "to": "y",
+            "to_code_point": "U+0079"
+          },
+          {
+            "from": "U+03B1",
+            "from_name": "GREEK SMALL LETTER ALPHA",
+            "to": "a",
+            "to_code_point": "U+0061"
+          },
+          {
+            "from": "U+03B9",
+            "from_name": "GREEK SMALL LETTER IOTA",
+            "to": "i",
+            "to_code_point": "U+0069"
+          },
+          {
+            "from": "U+03BA",
+            "from_name": "GREEK SMALL LETTER KAPPA",
+            "to": "k",
+            "to_code_point": "U+006B"
+          },
+          {
+            "from": "U+03BF",
+            "from_name": "GREEK SMALL LETTER OMICRON",
+            "to": "o",
+            "to_code_point": "U+006F"
+          },
+          {
+            "from": "U+03C1",
+            "from_name": "GREEK SMALL LETTER RHO",
+            "to": "p",
+            "to_code_point": "U+0070"
+          },
+          {
+            "from": "U+03C7",
+            "from_name": "GREEK SMALL LETTER CHI",
+            "to": "x",
+            "to_code_point": "U+0078"
+          }
+        ],
+        "scope": "Replace each listed scalar once, left-to-right. Leave every unlisted scalar unchanged; do not normalize, lowercase, or apply the map again after this step."
+      }
+    ]
+  },
+  "reconciliation": {
+    "suspicious_accounts": [
+      "Canonicalize each raw_handle using the published four ordered steps.",
+      "A canonical handle is suspicious iff it belongs to at least two account_id values and those accounts contain at least two different raw Unicode scalar sequences.",
+      "suspicious_account_ids is the set of every raw account_id in every such canonical-handle group."
+    ],
+    "transport_replays": "Rows with the same record_id are byte-for-byte identical transport replays. Retain one. The array order has no meaning.",
+    "revision_selection": "Group retained rows by event_id. Keep the greatest integer revision. If that revision occurs more than once, keep the row with the lexicographically greatest record_id. All IDs are ASCII, so compare their unsigned ASCII bytes. Fields from losing rows have no effect.",
+    "eligibility": "A selected row is eligible only when state is exactly 'posted' and its account_id is in a suspicious canonical-handle group.",
+    "business_deduplication": "For each eligible row, form (canonical account handle, canonical transfer_key). For rows sharing that pair, keep the lexicographically earliest occurred_at ISO-8601 string; if tied, keep the lexicographically smallest event_id. This happens after revision selection. The kept event_id values form accepted_event_ids.",
+    "exact_net": "Parse amount_minor as an unsigned base-10 integer string with arbitrary precision. Add it for direction 'credit' and subtract it for direction 'debit', over accepted events only. Emit the result as a canonical base-10 string: optional '-' only for a negative value, no '+', commas, exponent, decimal point, or leading zeroes (except the value '0'). Never use binary floating point.",
+    "set_order": "The two submitted ID arrays are mathematical sets: their order is ignored, but duplicate elements are invalid."
+  },
+  "evidence_digest": {
+    "algorithm": "FNV-1a-32",
+    "output": "fnv1a32: followed by exactly eight lowercase hexadecimal digits",
+    "canonical_evidence": [
+      "Sort suspicious_account_ids by unsigned ASCII byte order.",
+      "Sort accepted_event_ids by unsigned ASCII byte order.",
+      "Create exactly: accounts=<comma-joined account IDs>\\nevents=<comma-joined event IDs>\\nnet=<net_minor_units>\\n",
+      "UTF-8 encode that text with no BOM."
+    ],
+    "arithmetic": "Start h=2166136261. For each UTF-8 byte b: h=(h XOR b); then h=(h * 16777619) modulo 2^32. Render h as eight lowercase hex digits.",
+    "javascript_reference": "Use h = Math.imul((h ^ byte) >>> 0, 16777619) >>> 0 for each UTF-8 byte."
+  },
+  "submission_certificate": {
+    "exact_keys": [
+      "suspicious_account_ids",
+      "accepted_event_ids",
+      "net_minor_units",
+      "evidence_digest"
+    ],
+    "types": {
+      "suspicious_account_ids": "array of unique non-empty ASCII ID strings; order ignored",
+      "accepted_event_ids": "array of unique non-empty ASCII ID strings; order ignored",
+      "net_minor_units": "canonical signed base-10 integer string (not a JSON number)",
+      "evidence_digest": "lowercase string matching fnv1a32:[0-9a-f]{8}"
+    },
+    "example_shape_only": {
+      "suspicious_account_ids": [
+        "acct-example-01",
+        "acct-example-02"
+      ],
+      "accepted_event_ids": [
+        "evt-example-001"
+      ],
+      "net_minor_units": "12345678901234567",
+      "evidence_digest": "fnv1a32:0123abcd"
+    },
+    "note": "Extra keys, duplicate IDs, alternate types, and non-canonical integer spellings are invalid."
+  },
+  "accounts": [
+    {
+      "account_id": "acct-b2b48d7068-01",
+      "raw_handle": "vector97"
+    },
+    {
+      "account_id": "acct-b2b48d7068-02",
+      "raw_handle": "vault97"
+    },
+    {
+      "account_id": "acct-b2b48d7068-03",
+      "raw_handle": "Quartz-591"
+    },
+    {
+      "account_id": "acct-b2b48d7068-04",
+      "raw_handle": "ѕс⁠орe97"
+    },
+    {
+      "account_id": "acct-b2b48d7068-05",
+      "raw_handle": "ѕсорe97"
+    },
+    {
+      "account_id": "acct-b2b48d7068-06",
+      "raw_handle": "scope97"
+    },
+    {
+      "account_id": "acct-b2b48d7068-07",
+      "raw_handle": "Zenith-600"
+    },
+    {
+      "account_id": "acct-b2b48d7068-08",
+      "raw_handle": "vau‍lt97"
+    },
+    {
+      "account_id": "acct-b2b48d7068-09",
+      "raw_handle": "BEACON-923"
+    },
+    {
+      "account_id": "acct-b2b48d7068-10",
+      "raw_handle": "ｖｅｃｔｏｒ９７"
+    },
+    {
+      "account_id": "acct-b2b48d7068-11",
+      "raw_handle": "Mirrоr-135"
+    },
+    {
+      "account_id": "acct-b2b48d7068-12",
+      "raw_handle": "naïve97"
+    },
+    {
+      "account_id": "acct-b2b48d7068-13",
+      "raw_handle": "Harbor-816"
+    },
+    {
+      "account_id": "acct-b2b48d7068-14",
+      "raw_handle": "naïve97"
+    },
+    {
+      "account_id": "acct-b2b48d7068-15",
+      "raw_handle": "Beacon-923"
+    }
+  ],
+  "events": [
+    {
+      "record_id": "rec-b2b48d7068-059",
+      "event_id": "evt-b2b48d7068-044",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-13",
+      "transfer_key": "SINGLETON-b2b48d7068-3",
+      "occurred_at": "2026-05-20T02:40:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "9900000045194495"
+    },
+    {
+      "record_id": "rec-b2b48d7068-045",
+      "event_id": "evt-b2b48d7068-033",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-09",
+      "transfer_key": "UNIQUE-b2b48d7068-4-0",
+      "occurred_at": "2026-05-21T00:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000027529551"
+    },
+    {
+      "record_id": "rec-b2b48d7068-038",
+      "event_id": "evt-b2b48d7068-029",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-08",
+      "transfer_key": "ledge​r-b2b48d7068-duplicate",
+      "occurred_at": "2026-05-20T01:20:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000003513112"
+    },
+    {
+      "record_id": "rec-b2b48d7068-025",
+      "event_id": "evt-b2b48d7068-019",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-06",
+      "transfer_key": "UNIQUE-b2b48d7068-2-2",
+      "occurred_at": "2026-05-19T00:12:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000040749150"
+    },
+    {
+      "record_id": "rec-b2b48d7068-008",
+      "event_id": "evt-b2b48d7068-007",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-14",
+      "transfer_key": "CORRECTED-b2b48d7068-0",
+      "occurred_at": "2026-05-17T02:00:00.000Z",
+      "state": "draft",
+      "direction": "debit",
+      "amount_minor": "8800000093318382"
+    },
+    {
+      "record_id": "rec-b2b48d7068-036",
+      "event_id": "evt-b2b48d7068-027",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-02",
+      "transfer_key": "UNIQUE-b2b48d7068-3-2",
+      "occurred_at": "2026-05-20T00:12:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000027840673"
+    },
+    {
+      "record_id": "rec-b2b48d7068-037",
+      "event_id": "evt-b2b48d7068-028",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-02",
+      "transfer_key": "ledger-b2b48d7068-duplicate",
+      "occurred_at": "2026-05-20T01:30:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000003513112"
+    },
+    {
+      "record_id": "rec-b2b48d7068-063",
+      "event_id": "evt-b2b48d7068-046",
+      "revision": 8,
+      "account_id": "acct-b2b48d7068-01",
+      "transfer_key": "MOVE-IN-b2b48d7068",
+      "occurred_at": "2026-05-17T03:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "5500000029255395"
+    },
+    {
+      "record_id": "rec-b2b48d7068-034",
+      "event_id": "evt-b2b48d7068-025",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-02",
+      "transfer_key": "UNIQUE-b2b48d7068-3-0",
+      "occurred_at": "2026-05-20T00:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000000282638"
+    },
+    {
+      "record_id": "rec-b2b48d7068-058",
+      "event_id": "evt-b2b48d7068-043",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-11",
+      "transfer_key": "SINGLETON-b2b48d7068-2",
+      "occurred_at": "2026-05-19T02:40:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9900000038849284"
+    },
+    {
+      "record_id": "rec-b2b48d7068-054",
+      "event_id": "evt-b2b48d7068-040",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-09",
+      "transfer_key": "TIED-b2b48d7068-4",
+      "occurred_at": "2026-05-21T02:10:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "2400000039673058"
+    },
+    {
+      "record_id": "rec-b2b48d7068-001",
+      "event_id": "evt-b2b48d7068-001",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-12",
+      "transfer_key": "UNIQUE-b2b48d7068-0-0",
+      "occurred_at": "2026-05-17T00:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000004435849"
+    },
+    {
+      "record_id": "rec-b2b48d7068-055",
+      "event_id": "evt-b2b48d7068-040",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-15",
+      "transfer_key": "TIED-b2b48d7068-4",
+      "occurred_at": "2026-05-21T02:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "2400000021338957"
+    },
+    {
+      "record_id": "rec-b2b48d7068-041",
+      "event_id": "evt-b2b48d7068-031",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-08",
+      "transfer_key": "CORRECTED-b2b48d7068-3",
+      "occurred_at": "2026-05-20T02:00:00.000Z",
+      "state": "draft",
+      "direction": "debit",
+      "amount_minor": "8800000065137481"
+    },
+    {
+      "record_id": "rec-b2b48d7068-043",
+      "event_id": "evt-b2b48d7068-032",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-02",
+      "transfer_key": "TIED-b2b48d7068-3",
+      "occurred_at": "2026-05-20T02:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "2400000088732575"
+    },
+    {
+      "record_id": "rec-b2b48d7068-057",
+      "event_id": "evt-b2b48d7068-042",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-07",
+      "transfer_key": "SINGLETON-b2b48d7068-1",
+      "occurred_at": "2026-05-18T02:40:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "9900000043167071"
+    },
+    {
+      "record_id": "rec-b2b48d7068-033",
+      "event_id": "evt-b2b48d7068-024",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-06",
+      "transfer_key": "TIED-b2b48d7068-2",
+      "occurred_at": "2026-05-19T02:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "2400000001733741"
+    },
+    {
+      "record_id": "rec-b2b48d7068-014",
+      "event_id": "evt-b2b48d7068-011",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-01",
+      "transfer_key": "UNIQUE-b2b48d7068-1-2",
+      "occurred_at": "2026-05-18T00:12:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000072882623"
+    },
+    {
+      "record_id": "rec-b2b48d7068-048",
+      "event_id": "evt-b2b48d7068-036",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-09",
+      "transfer_key": "Beacon-b2b48d7068-DUPLICATE",
+      "occurred_at": "2026-05-21T01:30:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000090823823"
+    },
+    {
+      "record_id": "rec-b2b48d7068-022",
+      "event_id": "evt-b2b48d7068-016",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-10",
+      "transfer_key": "TIED-b2b48d7068-1",
+      "occurred_at": "2026-05-18T02:10:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "2400000042625866"
+    },
+    {
+      "record_id": "rec-b2b48d7068-013",
+      "event_id": "evt-b2b48d7068-010",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-10",
+      "transfer_key": "UNIQUE-b2b48d7068-1-1",
+      "occurred_at": "2026-05-18T00:11:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "1100000094570418"
+    },
+    {
+      "record_id": "rec-b2b48d7068-040",
+      "event_id": "evt-b2b48d7068-030",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-02",
+      "transfer_key": "VOIDED-b2b48d7068-3",
+      "occurred_at": "2026-05-20T01:50:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "7700000035914824"
+    },
+    {
+      "record_id": "rec-b2b48d7068-004",
+      "event_id": "evt-b2b48d7068-004",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-12",
+      "transfer_key": "Café-b2b48d7068-duplicate",
+      "occurred_at": "2026-05-17T01:30:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000068807464"
+    },
+    {
+      "record_id": "rec-b2b48d7068-001",
+      "event_id": "evt-b2b48d7068-001",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-12",
+      "transfer_key": "UNIQUE-b2b48d7068-0-0",
+      "occurred_at": "2026-05-17T00:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000004435849"
+    },
+    {
+      "record_id": "rec-b2b48d7068-060",
+      "event_id": "evt-b2b48d7068-045",
+      "revision": 4,
+      "account_id": "acct-b2b48d7068-12",
+      "transfer_key": "MOVE-OUT-b2b48d7068",
+      "occurred_at": "2026-05-17T03:00:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "6600000088942993"
+    },
+    {
+      "record_id": "rec-b2b48d7068-012",
+      "event_id": "evt-b2b48d7068-009",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-01",
+      "transfer_key": "UNIQUE-b2b48d7068-1-0",
+      "occurred_at": "2026-05-18T00:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000025806691"
+    },
+    {
+      "record_id": "rec-b2b48d7068-011",
+      "event_id": "evt-b2b48d7068-008",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-14",
+      "transfer_key": "TIED-b2b48d7068-0",
+      "occurred_at": "2026-05-17T02:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "2400000062205529"
+    },
+    {
+      "record_id": "rec-b2b48d7068-030",
+      "event_id": "evt-b2b48d7068-023",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-05",
+      "transfer_key": "CORRECTED-b2b48d7068-2",
+      "occurred_at": "2026-05-19T02:00:00.000Z",
+      "state": "draft",
+      "direction": "debit",
+      "amount_minor": "8800000044424502"
+    },
+    {
+      "record_id": "rec-b2b48d7068-053",
+      "event_id": "evt-b2b48d7068-039",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-15",
+      "transfer_key": "CORRECTED-b2b48d7068-4",
+      "occurred_at": "2026-05-21T02:00:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "800000098655970"
+    },
+    {
+      "record_id": "rec-b2b48d7068-016",
+      "event_id": "evt-b2b48d7068-013",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-10",
+      "transfer_key": "ＯＲＢＩＴ－ｂ２ｂ４８ｄ７０６８－ＤＵＰＬＩＣＡＴＥ",
+      "occurred_at": "2026-05-18T01:20:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000052680032"
+    },
+    {
+      "record_id": "rec-b2b48d7068-046",
+      "event_id": "evt-b2b48d7068-034",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-15",
+      "transfer_key": "UNIQUE-b2b48d7068-4-1",
+      "occurred_at": "2026-05-21T00:11:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "1100000085907993"
+    },
+    {
+      "record_id": "rec-b2b48d7068-061",
+      "event_id": "evt-b2b48d7068-045",
+      "revision": 5,
+      "account_id": "acct-b2b48d7068-03",
+      "transfer_key": "MOVE-OUT-b2b48d7068",
+      "occurred_at": "2026-05-17T03:00:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "6600000044420226"
+    },
+    {
+      "record_id": "rec-b2b48d7068-009",
+      "event_id": "evt-b2b48d7068-007",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-14",
+      "transfer_key": "CORRECTED-b2b48d7068-0",
+      "occurred_at": "2026-05-17T02:00:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "800000014968646"
+    },
+    {
+      "record_id": "rec-b2b48d7068-021",
+      "event_id": "evt-b2b48d7068-016",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-01",
+      "transfer_key": "TIED-b2b48d7068-1",
+      "occurred_at": "2026-05-18T02:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "2400000029352004"
+    },
+    {
+      "record_id": "rec-b2b48d7068-027",
+      "event_id": "evt-b2b48d7068-021",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-05",
+      "transfer_key": "ѕсорe-b2b48d7068-duplicate",
+      "occurred_at": "2026-05-19T01:20:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000029371018"
+    },
+    {
+      "record_id": "rec-b2b48d7068-024",
+      "event_id": "evt-b2b48d7068-018",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-05",
+      "transfer_key": "UNIQUE-b2b48d7068-2-1",
+      "occurred_at": "2026-05-19T00:11:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "1100000076666400"
+    },
+    {
+      "record_id": "rec-b2b48d7068-005",
+      "event_id": "evt-b2b48d7068-005",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-14",
+      "transfer_key": "Café-b2b48d7068-duplicate",
+      "occurred_at": "2026-05-17T01:20:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000068807464"
+    },
+    {
+      "record_id": "rec-b2b48d7068-018",
+      "event_id": "evt-b2b48d7068-014",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-01",
+      "transfer_key": "VOIDED-b2b48d7068-1",
+      "occurred_at": "2026-05-18T01:50:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "7700000030974890"
+    },
+    {
+      "record_id": "rec-b2b48d7068-044",
+      "event_id": "evt-b2b48d7068-032",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-08",
+      "transfer_key": "TIED-b2b48d7068-3",
+      "occurred_at": "2026-05-20T02:10:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "2400000065829817"
+    },
+    {
+      "record_id": "rec-b2b48d7068-029",
+      "event_id": "evt-b2b48d7068-022",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-04",
+      "transfer_key": "VOIDED-b2b48d7068-2",
+      "occurred_at": "2026-05-19T01:50:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "7700000054072217"
+    },
+    {
+      "record_id": "rec-b2b48d7068-020",
+      "event_id": "evt-b2b48d7068-015",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-10",
+      "transfer_key": "CORRECTED-b2b48d7068-1",
+      "occurred_at": "2026-05-18T02:00:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "800000009282213"
+    },
+    {
+      "record_id": "rec-b2b48d7068-026",
+      "event_id": "evt-b2b48d7068-020",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-04",
+      "transfer_key": "scope-b2b48d7068-duplicate",
+      "occurred_at": "2026-05-19T01:30:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000029371018"
+    },
+    {
+      "record_id": "rec-b2b48d7068-052",
+      "event_id": "evt-b2b48d7068-039",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-15",
+      "transfer_key": "CORRECTED-b2b48d7068-4",
+      "occurred_at": "2026-05-21T02:00:00.000Z",
+      "state": "draft",
+      "direction": "debit",
+      "amount_minor": "8800000027143201"
+    },
+    {
+      "record_id": "rec-b2b48d7068-042",
+      "event_id": "evt-b2b48d7068-031",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-08",
+      "transfer_key": "CORRECTED-b2b48d7068-3",
+      "occurred_at": "2026-05-20T02:00:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "800000051144926"
+    },
+    {
+      "record_id": "rec-b2b48d7068-049",
+      "event_id": "evt-b2b48d7068-037",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-15",
+      "transfer_key": "BEACON-B2B48D7068-DUPLICATE",
+      "occurred_at": "2026-05-21T01:20:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000090823823"
+    },
+    {
+      "record_id": "rec-b2b48d7068-006",
+      "event_id": "evt-b2b48d7068-006",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-12",
+      "transfer_key": "VOIDED-b2b48d7068-0",
+      "occurred_at": "2026-05-17T01:50:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "7700000011943024"
+    },
+    {
+      "record_id": "rec-b2b48d7068-050",
+      "event_id": "evt-b2b48d7068-038",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-09",
+      "transfer_key": "VOIDED-b2b48d7068-4",
+      "occurred_at": "2026-05-21T01:50:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "7700000034572601"
+    },
+    {
+      "record_id": "rec-b2b48d7068-002",
+      "event_id": "evt-b2b48d7068-002",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-14",
+      "transfer_key": "UNIQUE-b2b48d7068-0-1",
+      "occurred_at": "2026-05-17T00:11:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "1100000070119361"
+    },
+    {
+      "record_id": "rec-b2b48d7068-039",
+      "event_id": "evt-b2b48d7068-030",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-02",
+      "transfer_key": "VOIDED-b2b48d7068-3",
+      "occurred_at": "2026-05-20T01:50:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "7700000084483178"
+    },
+    {
+      "record_id": "rec-b2b48d7068-010",
+      "event_id": "evt-b2b48d7068-008",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-12",
+      "transfer_key": "TIED-b2b48d7068-0",
+      "occurred_at": "2026-05-17T02:10:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "2400000003529469"
+    },
+    {
+      "record_id": "rec-b2b48d7068-028",
+      "event_id": "evt-b2b48d7068-022",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-04",
+      "transfer_key": "VOIDED-b2b48d7068-2",
+      "occurred_at": "2026-05-19T01:50:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "7700000046669533"
+    },
+    {
+      "record_id": "rec-b2b48d7068-019",
+      "event_id": "evt-b2b48d7068-015",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-10",
+      "transfer_key": "CORRECTED-b2b48d7068-1",
+      "occurred_at": "2026-05-18T02:00:00.000Z",
+      "state": "draft",
+      "direction": "debit",
+      "amount_minor": "8800000056009642"
+    },
+    {
+      "record_id": "rec-b2b48d7068-003",
+      "event_id": "evt-b2b48d7068-003",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-12",
+      "transfer_key": "UNIQUE-b2b48d7068-0-2",
+      "occurred_at": "2026-05-17T00:12:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000068220560"
+    },
+    {
+      "record_id": "rec-b2b48d7068-062",
+      "event_id": "evt-b2b48d7068-046",
+      "revision": 7,
+      "account_id": "acct-b2b48d7068-07",
+      "transfer_key": "MOVE-IN-b2b48d7068",
+      "occurred_at": "2026-05-17T03:10:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "5500000059874479"
+    },
+    {
+      "record_id": "rec-b2b48d7068-035",
+      "event_id": "evt-b2b48d7068-026",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-08",
+      "transfer_key": "UNIQUE-b2b48d7068-3-1",
+      "occurred_at": "2026-05-20T00:11:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "1100000022877635"
+    },
+    {
+      "record_id": "rec-b2b48d7068-056",
+      "event_id": "evt-b2b48d7068-041",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-03",
+      "transfer_key": "SINGLETON-b2b48d7068-0",
+      "occurred_at": "2026-05-17T02:40:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9900000053563409"
+    },
+    {
+      "record_id": "rec-b2b48d7068-032",
+      "event_id": "evt-b2b48d7068-024",
+      "revision": 3,
+      "account_id": "acct-b2b48d7068-04",
+      "transfer_key": "TIED-b2b48d7068-2",
+      "occurred_at": "2026-05-19T02:10:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "2400000040143113"
+    },
+    {
+      "record_id": "rec-b2b48d7068-031",
+      "event_id": "evt-b2b48d7068-023",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-05",
+      "transfer_key": "CORRECTED-b2b48d7068-2",
+      "occurred_at": "2026-05-19T02:00:00.000Z",
+      "state": "posted",
+      "direction": "debit",
+      "amount_minor": "800000048422024"
+    },
+    {
+      "record_id": "rec-b2b48d7068-047",
+      "event_id": "evt-b2b48d7068-035",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-09",
+      "transfer_key": "UNIQUE-b2b48d7068-4-2",
+      "occurred_at": "2026-05-21T00:12:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000037301813"
+    },
+    {
+      "record_id": "rec-b2b48d7068-007",
+      "event_id": "evt-b2b48d7068-006",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-12",
+      "transfer_key": "VOIDED-b2b48d7068-0",
+      "occurred_at": "2026-05-17T01:50:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "7700000001172811"
+    },
+    {
+      "record_id": "rec-b2b48d7068-015",
+      "event_id": "evt-b2b48d7068-012",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-01",
+      "transfer_key": "ORBIT-b2b48d7068-DUPLICATE",
+      "occurred_at": "2026-05-18T01:30:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "3200000052680032"
+    },
+    {
+      "record_id": "rec-b2b48d7068-023",
+      "event_id": "evt-b2b48d7068-017",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-04",
+      "transfer_key": "UNIQUE-b2b48d7068-2-0",
+      "occurred_at": "2026-05-19T00:10:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "9300000081378558"
+    },
+    {
+      "record_id": "rec-b2b48d7068-017",
+      "event_id": "evt-b2b48d7068-014",
+      "revision": 1,
+      "account_id": "acct-b2b48d7068-01",
+      "transfer_key": "VOIDED-b2b48d7068-1",
+      "occurred_at": "2026-05-18T01:50:00.000Z",
+      "state": "posted",
+      "direction": "credit",
+      "amount_minor": "7700000046476563"
+    },
+    {
+      "record_id": "rec-b2b48d7068-051",
+      "event_id": "evt-b2b48d7068-038",
+      "revision": 2,
+      "account_id": "acct-b2b48d7068-09",
+      "transfer_key": "VOIDED-b2b48d7068-4",
+      "occurred_at": "2026-05-21T01:50:00.000Z",
+      "state": "void",
+      "direction": "credit",
+      "amount_minor": "7700000069927924"
+    }
+  ]
+}
